@@ -20,8 +20,14 @@ def password_generate(size, having_special_caracters = False, having_upper_case 
 
 interface = gradio.Interface(
     fn=password_generate,
-    inputs=["number", "checkbox", "checkbox"],
-    outputs=["textbox"],
+    inputs=[
+        gradio.Number(label="Tamanho da Senha", minimum=1, value=1),
+        gradio.Checkbox(label="Incluir Caracteres Especiais"),
+        gradio.Checkbox(label="Incluir Letras Maiusculas")
+    ],
+    outputs=[
+        gradio.Textbox(label="Senha Gerada")
+    ],
     title="Gerador de Senha",
     description="Gere uma senha forte usando o Gradio + Python",
     theme="default"
